@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測數學自學與模擬考系統（112–115 數A／數B）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">∑</span>
+        <div>
+          <div class="brand-title">學測數學自學系統</div>
+          <div class="brand-sub">112–115 學年度 數A・數B 歷屆全解析</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-btn active" data-view="overview">題型分析</button>
+        <button class="nav-btn" data-view="study">題型自學</button>
+        <button class="nav-btn" data-view="mistakes">錯題重作 <span class="badge" id="mistakeCountBadge">0</span></button>
+        <button class="nav-btn" data-view="mock">模擬考試</button>
+        <button class="nav-btn" data-view="history">學習歷程</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost btn-sm" id="btnFormula" title="查看大考中心參考公式">📐 參考公式</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container" id="mainView">
+      <!-- Views are rendered dynamically by app.js -->
+    </main>
+  </div>
+
+  <!-- Formula Modal -->
+  <div class="modal-backdrop hidden" id="formulaModal">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>大考中心參考公式及數值</h3>
+        <div class="modal-tabs">
+          <button class="tab-pill active" data-formula="a">數學A 公式</button>
+          <button class="tab-pill" data-formula="b">數學B 公式</button>
+        </div>
+        <button class="btn-close" id="closeFormula">&times;</button>
+      </div>
+      <div class="modal-body formula-body">
+        <img id="formulaImg" src="assets/formulas_a.png" alt="參考公式" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Data & App -->
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
